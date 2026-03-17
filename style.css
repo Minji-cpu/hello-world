@@ -1,0 +1,82 @@
+body {
+    font-family: sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 20px;
+  }
+  
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 기본: 5개 */
+    gap: 24px;
+    justify-items: center;
+    padding: 20px;
+  }
+  
+  .book img {
+    width: 160px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  .description {
+    display: none;
+    position: absolute;
+    top: 250px;
+    left: 0;
+    background: white;
+    padding: 10px;
+    border: 1px solid #ddd;
+    width: 200px;
+    z-index: 10;
+    font-size: 14px;
+  }
+  
+  .book {
+    position: relative;
+    cursor: pointer;
+  }
+  
+  .book:hover .description {
+    display: block;
+  }
+  
+  /* ✅ 반응형 그리드 설정 추가 */
+  @media screen and (max-width: 1024px) {
+    .book-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media screen and (max-width: 768px) {
+    .book-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .book-grid {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+  
+  .status {
+  margin-top: 8px;
+  padding: 4px 8px;
+  font-size: 14px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.book[data-status="available"] .status {
+  background-color: #e0ffe0;
+  color: #228b22;
+}
+
+.book[data-status="borrowed"] .status {
+  background-color: #ffe0e0;
+  color: #cc0000;
+}
